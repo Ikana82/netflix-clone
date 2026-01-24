@@ -1,25 +1,28 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import Popup from './components/Popup';
-import Navbar from './components/Navbar';
-import Navhome from './page/Home';
-import Nav from './components/Nav';
-import DaftarSaya from './page/DaftarSaya';
-import Search from './page/Search';
-import AcaraTV from './page/AcaraTV';
-import Film from './page/Film';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import { useEffect } from "react";
+import Popup from "./components/Popup";
+import Navbar from "./components/Navbar";
+import Navhome from "./page/Home";
+import Nav from "./components/Nav";
+import DaftarSaya from "./page/DaftarSaya";
+import Search from "./page/Search";
+import AcaraTV from "./page/AcaraTV";
+import Film from "./page/Film";
 
-// Komponen wrapper untuk akses location di dalam Router
 function AppContent() {
   const location = useLocation();
 
   // Tambahkan path yang tidak ingin tampilkan navbar
-  const hideNavbarOn = ['/nav'];
+  const hideNavbarOn = ["/nav"];
 
   const shouldShowNavbar = !hideNavbarOn.includes(location.pathname);
 
   useEffect(() => {
-    // Scroll ke atas setiap pindah halaman (opsional)
     window.scrollTo(0, 0);
   }, [location]);
 
@@ -36,7 +39,6 @@ function AppContent() {
           <Route path="/film" element={<Film />} />
         </Routes>
       </div>
-      
     </>
   );
 }
